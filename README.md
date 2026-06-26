@@ -1,201 +1,188 @@
-# Humanizer
+# Humanizador (PT-BR)
 
-A skill for Claude Code and OpenCode that removes signs of AI-generated writing from text, making it sound more natural and human.
+Uma skill para Claude Code e OpenCode que tira a "cara de IA" de textos em português do Brasil, deixando a escrita mais natural e humana.
 
-## Installation
+É a adaptação brasileira do [humanizer](https://github.com/blader/humanizer): em vez de traduzir a lista de tiques do inglês, ela usa um catálogo próprio (`padroes.yml`) levantado a partir de como a IA realmente escreve em PT-BR.
+
+## Como funciona
+
+A skill tem dois arquivos que trabalham juntos:
+
+- **`padroes.yml`** é a fonte da verdade: o catálogo dos padrões de escrita com cara de IA, cada um com gatilhos, explicação e exemplo antes/depois. Você expande esse arquivo quando descobrir um padrão novo.
+- **`SKILL.md`** é o prompt do editor: lê o `padroes.yml`, aplica os padrões e roda um ciclo de rascunho, auditoria e versão final.
+
+## Instalação
+
+> A skill são vários arquivos (`SKILL.md` + `padroes.yml`). Clonar o repositório já traz tudo. Se for copiar manualmente, copie os dois.
 
 ### Claude Code
-
-Clone directly into Claude Code's skills directory:
 
 ```bash
 mkdir -p ~/.claude/skills
-git clone https://github.com/blader/humanizer.git ~/.claude/skills/humanizer
-```
-
-Or copy the skill file manually if you already have this repo cloned:
-
-```bash
-mkdir -p ~/.claude/skills/humanizer
-cp SKILL.md ~/.claude/skills/humanizer/
+git clone https://github.com/waldyrfelix/humanizer-pt_BR.git ~/.claude/skills/humanizador
 ```
 
 ### OpenCode
-
-Clone directly into OpenCode's skills directory:
 
 ```bash
 mkdir -p ~/.config/opencode/skills
-git clone https://github.com/blader/humanizer.git ~/.config/opencode/skills/humanizer
+git clone https://github.com/waldyrfelix/humanizer-pt_BR.git ~/.config/opencode/skills/humanizador
 ```
 
-Or copy the skill file manually if you already have this repo cloned:
+> **Obs.:** o OpenCode também varre `~/.claude/skills/`, então, se você usa as duas ferramentas, um único clone em `~/.claude/skills/humanizador/` já basta.
 
-```bash
-mkdir -p ~/.config/opencode/skills/humanizer
-cp SKILL.md ~/.config/opencode/skills/humanizer/
-```
-
-> **Note:** OpenCode also scans `~/.claude/skills/` for compatibility, so if you use both tools, a single clone into `~/.claude/skills/humanizer/` is enough.
-
-## Usage
-
-### Claude Code
+## Uso
 
 ```
-/humanizer
+/humanizador
 
-[paste your text here]
+[cole seu texto aqui]
 ```
 
-### OpenCode
+Ou peça direto para o modelo:
 
 ```
-/humanizer
-
-[paste your text here]
+Humaniza esse texto: [seu texto]
 ```
 
-Or ask the model to humanize text directly in either tool:
+### Calibração de voz
+
+Para a reescrita sair no seu estilo, mande uma amostra da sua própria escrita:
 
 ```
-Please humanize this text: [your text]
+/humanizador
+
+Aqui vai uma amostra da minha escrita para imitar a voz:
+[cole 2 ou 3 parágrafos seus]
+
+Agora humaniza este texto:
+[cole o texto de IA]
 ```
 
-### Voice Calibration
+A skill analisa o seu ritmo de frase, suas escolhas de palavra e seus tiques, e aplica isso na reescrita, em vez de devolver um texto "limpo" genérico.
 
-To match your personal writing style, provide a sample of your own writing:
+## Princípios
 
-```
-/humanizer
+- **Reescreve, não apaga.** Cobre tudo o que o original cobria.
+- **Não inventa erros.** Nunca adiciona typo, erro de gramática ou gíria forçada só para "parecer humano".
+- **Procura aglomerados de tiques**, não um sinal isolado, para não estragar prosa humana legítima.
 
-Here's a sample of my writing for voice matching:
-[paste 2-3 paragraphs of your own writing]
+## 35 padrões detectados
 
-Now humanize this text:
-[paste AI text to humanize]
-```
+A lista completa, com gatilhos e exemplos, está em [`padroes.yml`](padroes.yml). Resumo:
 
-The skill will analyze your sentence rhythm, word choices, and quirks, then apply them to the rewrite instead of producing generic "clean" output.
+### Conteúdo
 
-## Overview
+| # | Padrão | Antes | Depois |
+|---|--------|-------|--------|
+| 1 | Inflar importância e significância | "marcando um momento decisivo na evolução de..." | "abriu em 1990 e virou ponto de encontro do bairro" |
+| 2 | Linguagem promocional | "no coração da serra, um destino imperdível" | "fica na serra, conhecida pela festa de inverno" |
+| 3 | Seções "Desafios e Perspectivas" | "Apesar dos desafios, continua a prosperar" | fatos concretos sobre o problema real |
+| 4 | Clichês e exemplos vagos | "nos dias de hoje, num mundo cada vez mais conectado" | "desde 2020, lojas vendem pelo WhatsApp" |
+| 5 | Atribuição vaga de autoridade | "especialistas afirmam, estudos apontam" | "estudo da USP de 2023 com 200 alunos" |
+| 6 | Tom de coach e autoajuda | "a chave do sucesso é sair da zona de conforto" | "quem topa tarefas novas aprende mais rápido" |
+| 7 | Tom enciclopédico (Wikipedia) | "uma das bebidas mais consumidas, papel central" | "você provavelmente já tomou café hoje" |
 
-Based on [Wikipedia's "Signs of AI writing"](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) guide, maintained by WikiProject AI Cleanup. This comprehensive guide comes from observations of thousands of instances of AI-generated text.
+### Linguagem
 
-The skill also includes a final "obviously AI generated" audit pass and a second rewrite, to catch lingering AI-isms in the first draft.
+| # | Padrão | Antes | Depois |
+|---|--------|-------|--------|
+| 8 | Gerúndio de enfeite | "refletindo as cores, reforçando o vínculo" | "usa azul e amarelo. O dono diz que..." |
+| 9 | Conectivos mecânicos | "É importante ressaltar que... Além disso..." | direto ao ponto |
+| 10 | Advérbios enfatizadores | "realmente incrível, vai certamente mudar" | sem os enfatizadores |
+| 11 | Hedging excessivo | "é possível que talvez, de certa forma" | "deve reduzir a fila, mas faltam dados" |
+| 12 | Paralelismos negativos | "não é só prático, é transformador" | diz o ponto direto |
+| 13 | Regra de três | "inovação, inspiração e transformação" | número natural de itens |
+| 14 | Repetição ou sinônimo forçado | "protagonista... herói... figura principal" | "protagonista" (repete quando for mais claro) |
+| 15 | Fuga do "é/são" | "configura-se como, conta com" | "é, tem" |
+| 16 | Falsas amplitudes | "do átomo às galáxias, do nascimento à dança" | "fala de átomos, estrelas e galáxias" |
+| 17 | Voz passiva / sem sujeito | "não é necessário cadastro, resultados são salvos" | "você não precisa se cadastrar; o sistema salva" |
+| 18 | Fórmulas de aforismo | "a confiança é a moeda dos negócios" | a afirmação concreta |
+| 19 | Autoridade retórica | "no fundo, o que realmente importa" | diz o ponto direto |
 
-### Key Insight from Wikipedia
+### Estilo
 
-> "LLMs use statistical algorithms to guess what should come next. The result tends toward the most statistically likely result that applies to the widest variety of cases."
+| # | Padrão | Antes | Depois |
+|---|--------|-------|--------|
+| 20 | Travessões e pontuação previsível | "o plano — sem aviso — afeta milhares" | vírgula, parênteses ou ponto e vírgula |
+| 21 | Negrito e marcação em excesso | "**produtividade**, **estresse**, **foco**" | sem o negrito mecânico |
+| 22 | Listas demais / item com cabeçalho | "**Rapidez:** ... **Segurança:** ..." | texto corrido |
+| 23 | Emojis decorativos | "🚀 Lançamento: 💡 Dica:" | sem emoji |
+| 24 | Aspas curvas | aspas “curvas” | aspas "retas" |
+| 25 | Caixa Alta Inicial em títulos | "## Negociações Estratégicas E Parcerias" | "## Negociações estratégicas e parcerias" |
+| 26 | Frases de impacto em sequência | "Sem dó. Sem pausa. Sem volta." | frases com tamanho variado |
 
-## 33 Patterns Detected (with Before/After Examples)
+### Ritmo e estrutura
 
-### Content Patterns
+| # | Padrão | Antes | Depois |
+|---|--------|-------|--------|
+| 27 | Ritmo uniforme | frases todas do mesmo tamanho | alterna curto e longo |
+| 28 | Aberturas que resumem / sinalização | "Neste artigo, vamos explorar" | começa pelo conteúdo |
+| 29 | Estrutura pergunta-resposta | "Quer vender mais? Foque no cliente." | prosa direta |
+| 30 | Conclusões redundantes e genéricas | "o futuro é promissor" | plano ou fato específico |
+| 31 | Redundância (repetir / dizer o óbvio) | "ou seja... em outras palavras..." | diz uma vez |
 
-| # | Pattern | Before | After |
-|---|---------|--------|-------|
-| 1 | **Significance inflation** | "marking a pivotal moment in the evolution of..." | "was established in 1989 to collect regional statistics" |
-| 2 | **Notability name-dropping** | "cited in NYT, BBC, FT, and The Hindu" | "In a 2024 NYT interview, she argued..." |
-| 3 | **Superficial -ing analyses** | "symbolizing... reflecting... showcasing..." | Remove or expand with actual sources |
-| 4 | **Promotional language** | "nestled within the breathtaking region" | "is a town in the Gonder region" |
-| 5 | **Vague attributions** | "Experts believe it plays a crucial role" | "according to a 2019 survey by..." |
-| 6 | **Formulaic challenges** | "Despite challenges... continues to thrive" | Specific facts about actual challenges |
+### Comunicação
 
-### Language Patterns
+| # | Padrão | Antes | Depois |
+|---|--------|-------|--------|
+| 32 | Artefatos de chatbot e templates | "Claro! Aqui está... Espero ter ajudado!" | remove |
+| 33 | Tom bajulador e servil | "Excelente pergunta! Você está certíssimo!" | responde direto |
+| 34 | Linguagem inconsistente com o canal | legenda de Instagram em tom cartorial | "Gente, saiu coisa nova hoje" |
 
-| # | Pattern | Before | After |
-|---|---------|--------|-------|
-| 7 | **AI vocabulary** | "Actually... additionally... testament... landscape... showcasing" | "also... remain common" |
-| 8 | **Copula avoidance** | "serves as... features... boasts" | "is... has" |
-| 9 | **Negative parallelisms / tailing negations** | "It's not just X, it's Y", "..., no guessing" | State the point directly |
-| 10 | **Rule of three** | "innovation, inspiration, and insights" | Use natural number of items |
-| 11 | **Synonym cycling** | "protagonist... main character... central figure... hero" | "protagonist" (repeat when clearest) |
-| 12 | **False ranges** | "from the Big Bang to dark matter" | List topics directly |
-| 13 | **Passive voice / subjectless fragments** | "No configuration file needed" | Name the actor when it helps clarity |
+### Enchimento
 
-### Style Patterns
+| # | Padrão | Antes | Depois |
+|---|--------|-------|--------|
+| 35 | Frases de enchimento | "com o intuito de, devido ao fato de que" | "para, porque" |
 
-| # | Pattern | Before | After |
-|---|---------|--------|-------|
-| 14 | **Em/en dashes** | "institutions—not the people—yet this continues—" | Cut them: periods, commas, colons, or parentheses |
-| 15 | **Boldface overuse** | "**OKRs**, **KPIs**, **BMC**" | "OKRs, KPIs, BMC" |
-| 16 | **Inline-header lists** | "**Performance:** Performance improved" | Convert to prose |
-| 17 | **Title Case Headings** | "Strategic Negotiations And Partnerships" | "Strategic negotiations and partnerships" |
-| 18 | **Emojis** | "🚀 Launch Phase: 💡 Key Insight:" | Remove emojis |
-| 19 | **Curly quotes** | `said “the project”` | `said “the project”` |
-| 26 | **Hyphenated word pairs** | “cross-functional, data-driven, client-facing” | Drop hyphens on common word pairs |
-| 27 | **Persuasive authority tropes** | "At its core, what matters is..." | State the point directly |
-| 28 | **Signposting announcements** | "Let's dive in", "Here's what you need to know" | Start with the content |
-| 29 | **Fragmented headers** | "## Performance" + "Speed matters." | Let the heading do the work |
-| 30 | **Diff-anchored writing** | "This function was added to replace..." | Describe what it does, not what changed |
-| 31 | **Manufactured punchlines / staccato drama** | "It had no preference. No prior. No nostalgia." | Use varied sentence lengths and concrete claims |
-| 32 | **Aphorism formulas** | "Symmetry is the language of trust" | Replace the formula with the actual claim |
-| 33 | **Conversational rhetorical openers** | "Honestly? It depends..." | Remove the fake-candid setup |
+## Como adicionar um padrão novo
 
-### Communication Patterns
+1. Abra [`padroes.yml`](padroes.yml) e copie um bloco existente para o fim da lista.
+2. Use o próximo `id` livre e escolha a `categoria` (`conteudo`, `linguagem`, `estilo`, `ritmo`, `comunicacao`, `enchimento`).
+3. Preencha `nome`, `gatilhos`, `problema`, `antes` e `depois` (sem travessão e com aspas retas no `depois`).
+4. Atualize a contagem ("35 padrões") e a tabela aqui no README e a `version` no `SKILL.md`.
 
-| # | Pattern | Before | After |
-|---|---------|--------|-------|
-| 20 | **Chatbot artifacts** | "I hope this helps! Let me know if..." | Remove entirely |
-| 21 | **Cutoff disclaimers** | "While details are limited in available sources..." | Find sources or remove |
-| 22 | **Sycophantic tone** | "Great question! You're absolutely right!" | Respond directly |
+## Exemplo completo
 
-### Filler and Hedging
-
-| # | Pattern | Before | After |
-|---|---------|--------|-------|
-| 23 | **Filler phrases** | "In order to", "Due to the fact that" | "To", "Because" |
-| 24 | **Excessive hedging** | "could potentially possibly" | "may" |
-| 25 | **Generic conclusions** | "The future looks bright" | Specific plans or facts |
-
-## Full Example
-
-**Before (AI-sounding):**
-> Great question! Here is an essay on this topic. I hope this helps!
+**Antes (com cara de IA):**
+> Excelente pergunta! Aqui está um texto sobre o tema. Espero ter ajudado!
 >
-> AI-assisted coding serves as an enduring testament to the transformative potential of large language models, marking a pivotal moment in the evolution of software development. In today's rapidly evolving technological landscape, these groundbreaking tools—nestled at the intersection of research and practice—are reshaping how engineers ideate, iterate, and deliver, underscoring their vital role in modern workflows.
+> A programação assistida por IA é uma prova viva do potencial transformador dos grandes modelos de linguagem, marcando um momento decisivo na evolução do desenvolvimento de software. No cenário tecnológico cada vez mais dinâmico de hoje, essas ferramentas inovadoras estão redefinindo como os engenheiros criam, iteram e entregam.
 >
-> At its core, the value proposition is clear: streamlining processes, enhancing collaboration, and fostering alignment. It's not just about autocomplete; it's about unlocking creativity at scale, ensuring that organizations can remain agile while delivering seamless, intuitive, and powerful experiences to users. The tool serves as a catalyst. The assistant functions as a partner. The system stands as a foundation for innovation.
+> - 💡 **Velocidade:** a geração de código é completamente mais rápida.
+> - 🚀 **Qualidade:** a qualidade da saída foi totalmente aprimorada.
 >
-> Industry observers have noted that adoption has accelerated from hobbyist experiments to enterprise-wide rollouts, from solo developers to cross-functional teams. The technology has been featured in The New York Times, Wired, and The Verge. Additionally, the ability to generate documentation, tests, and refactors showcases how AI can contribute to better outcomes, highlighting the intricate interplay between automation and human judgment.
->
-> - 💡 **Speed:** Code generation is significantly faster, reducing friction and empowering developers.
-> - 🚀 **Quality:** Output quality has been enhanced through improved training, contributing to higher standards.
-> - ✅ **Adoption:** Usage continues to grow, reflecting broader industry trends.
->
-> While specific details are limited based on available information, it could potentially be argued that these tools might have some positive effect. Despite challenges typical of emerging technologies—including hallucinations, bias, and accountability—the ecosystem continues to thrive. In order to fully realize this potential, teams must align with best practices.
->
-> In conclusion, the future looks bright. Exciting times lie ahead as we continue this journey toward excellence. Let me know if you’d like me to expand on any section!
+> Em conclusão, o futuro é promissor. Tempos empolgantes nos aguardam nessa jornada rumo à excelência!
 
-**After (Humanized):**
-> AI coding assistants can speed up the boring parts of the job. They're great at boilerplate: config files and the little glue code you don't want to write. They can also help you sketch a test, but you still have to read it.
+**Depois (humanizado):**
+> Assistente de código com IA te deixa mais rápido na parte chata. Não em tudo, e em arquitetura definitivamente não.
 >
-> The dangerous part is how confident the suggestions look. I've accepted code that compiled and passed lint, then discovered later it missed the point because I stopped paying attention.
+> Eles mandam bem no trivial: config, esqueleto de teste, aquela refatoração repetitiva. E mandam bem também em parecer certos estando errados. Já aceitei sugestão que compilou, passou no lint e ainda assim errou o ponto, porque eu tinha desligado o cérebro.
 >
-> If you treat it like autocomplete and review every line, it's useful. If you use it to avoid thinking, it will help you ship bugs faster.
+> Se você trata feito autocomplete e revisa cada linha, ajuda. Se usa pra não pensar, vai te ajudar a publicar bug mais rápido.
 >
-> The only real backstop is tests. Without them, you're mostly judging vibes.
+> O único freio de verdade é teste. Sem ele, é chute.
 
-## References
+## Referências
 
-- [Wikipedia: Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) - Primary source
-- [WikiProject AI Cleanup](https://en.wikipedia.org/wiki/Wikipedia:WikiProject_AI_Cleanup) - Maintaining organization
+- [Wikipedia: Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) — base da skill original em inglês
+- [humanizer](https://github.com/blader/humanizer) — projeto original que inspirou esta versão PT-BR
 
-## Version History
+## Histórico de versões
 
-- **2.8.0** - Added style/cadence patterns #31-33 for manufactured punchlines, aphorism formulas, and conversational rhetorical openers; expanded #20 to catch offer-to-continue chatbot closers. 33 patterns total.
-- **2.7.0** - Added pattern #30 (diff-anchored writing); made em/en dashes a hard cut rather than "overuse"; expanded #21 to cover speculative gap-filling ("maintains a low profile"). 30 patterns total.
-- **2.6.0** - Cleanup pass: consolidated the duplicated workflow sections, gated the personality guidance to content where voice is wanted, removed the model-fingerprinting subsection, and condensed the worked example. No change to the 29 patterns.
-- **2.5.1** - Added a passive-voice / subjectless-fragment rule, raising the total to 29 patterns
-- **2.5.0** - Added patterns for persuasive framing, signposting, and fragmented headers; expanded negative parallelisms to cover tailing negations; tightened wording around em dash overuse; fixed frontmatter wording to use "filler phrases"
-- **2.4.0** - Added voice calibration: match the user's personal writing style from samples
-- **2.3.0** - Added pattern #25: hyphenated word pair overuse
-- **2.2.0** - Added a final "obviously AI generated" audit + second-pass rewrite prompts
-- **2.1.1** - Fixed pattern #18 example (curly quotes vs straight quotes)
-- **2.1.0** - Added before/after examples for all 24 patterns
-- **2.0.0** - Complete rewrite based on raw Wikipedia article content
-- **1.0.0** - Initial release
+- **3.0.0** — Versão em português do Brasil. Padrões movidos para um catálogo externo (`padroes.yml`) como fonte da verdade, levantado a partir de como a IA escreve em PT-BR (não da tradução do inglês). Skill renomeada para `humanizador`. Travessão reenquadrado como tique de IA (legítimo, mas marcado). Sinais que pediam "erro humano" (gramática perfeita, ausência de typos, erros factuais) foram retirados, e a orientação de regionalismos, perspectiva pessoal e concretude foi para a seção de personalidade. 35 padrões no total.
 
-## License
+### Histórico da base em inglês (até 2.8.0)
+
+- **2.8.0** — Padrões de cadência #31-33 (remates fabricados, fórmulas de aforismo, aberturas conversacionais).
+- **2.7.0** — Travessão vira corte obrigatório; tiques de preenchimento especulativo e escrita ancorada em diff.
+- **2.6.0** — Limpeza: consolidação dos fluxos duplicados e personalidade restrita a conteúdo com voz.
+- **2.5.x** — Voz passiva, enquadramento persuasivo, sinalização e cabeçalhos fragmentados.
+- **2.4.0** — Calibração de voz a partir de amostras.
+- **2.0.0–2.3.0** — Reescrita com base no artigo da Wikipedia e exemplos antes/depois.
+- **1.0.0** — Versão inicial.
+
+## Licença
 
 MIT

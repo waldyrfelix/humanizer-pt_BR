@@ -1,25 +1,28 @@
 # AGENTS.md
 
-Guidance for AI coding agents (Claude Code, Codex, Warp, etc.) working in this repository.
+Orientação para agentes de IA (Claude Code, Codex, Warp, etc.) que trabalham neste repositório.
 
-## What this repo is
+## O que é este repositório
 
-A **Claude Code / OpenCode skill** implemented entirely as Markdown. The runtime artifact is `SKILL.md`: the agent reads its YAML frontmatter (metadata + allowed tools) followed by the editor prompt. There is no build step and no code to run.
+Uma **skill de Claude Code / OpenCode** em português do Brasil, escrita em Markdown e YAML. Não há build nem código para rodar. Em tempo de execução, o agente lê o `SKILL.md` (prompt do editor) e o `padroes.yml` (catálogo de padrões).
 
-## Key files
+## Arquivos principais
 
-- `SKILL.md` — the skill itself. YAML frontmatter (`name`, `version`, `description`, `allowed-tools`) followed by the canonical, numbered pattern list with before/after examples. **This is the source of truth.**
-- `README.md` — for humans: installation, usage, a summary table of the patterns, and a version history.
+- `padroes.yml` — **a fonte da verdade dos padrões.** Lista YAML em que cada item tem `id`, `categoria`, `nome`, `gatilhos`, `problema`, `antes` e `depois`. É aqui que padrões novos entram.
+- `SKILL.md` — o prompt do editor. Frontmatter YAML (`name`, `version`, `description`, `allowed-tools`) seguido das instruções, da calibração de voz, da personalidade, da orientação de detecção e do exemplo completo. Ele manda o agente **ler o `padroes.yml`**.
+- `README.md` — para humanos: instalação, uso, tabela-resumo dos padrões e histórico de versões.
 
-## The maintenance contract
+## O contrato de manutenção
 
-`SKILL.md` and `README.md` must stay in sync. When you change behavior or content:
+`padroes.yml`, `SKILL.md` e `README.md` precisam ficar em sincronia. Ao mudar comportamento ou conteúdo:
 
-- **Patterns:** the skill currently defines **33 numbered patterns**. If you add, remove, or renumber any, update the README pattern table, its "N Patterns Detected" heading, and every cross-reference in the same change. Keep numbering stable unless you are deliberately renumbering.
-- **Version:** `SKILL.md` frontmatter has a `version:` field and `README.md` has a "Version History" section. Bump both together.
-- **Non-obvious fixes:** if you change the prompt to handle a tricky failure mode (a repeated mis-edit, an unexpected tone shift), add a short note to the README version history explaining what was fixed and why.
+- **Padrões:** o catálogo tem hoje **35 padrões numerados** (`id` sequencial de 1 a N). Ao adicionar, remover ou renumerar qualquer um, atualize, na mesma mudança: a tabela de padrões do README, o título "N padrões detectados" e toda referência cruzada. Mantenha a numeração estável, a menos que esteja renumerando de propósito.
+- **Versão:** o frontmatter do `SKILL.md` tem o campo `version:` e o `README.md` tem a seção "Histórico de versões". Suba os dois juntos.
+- **Correções não óbvias:** se mudar o prompt para tratar uma falha sutil (uma edição repetida errada, uma mudança de tom inesperada), registre uma nota curta no histórico do README explicando o que foi corrigido e por quê.
 
-## Editing SKILL.md
+## Editando os arquivos
 
-- Preserve valid YAML frontmatter (formatting and indentation).
-- The prompt below the frontmatter is the product. Edit it like a careful instruction document, not code.
+- Preserve o YAML válido (formatação e indentação) tanto no `padroes.yml` quanto no frontmatter do `SKILL.md`.
+- Nos exemplos do catálogo, o campo `depois` não deve ter travessão (— ou –) e deve usar aspas retas (").
+- O texto abaixo do frontmatter do `SKILL.md` é o produto. Edite como um documento de instruções cuidadoso, não como código.
+- Valide o `padroes.yml` depois de editar, por exemplo com `ruby -ryaml -e 'YAML.load_file("padroes.yml")'`.

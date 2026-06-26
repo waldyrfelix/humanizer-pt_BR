@@ -1,0 +1,617 @@
+# Catálogo de padrões do Humanizador (PT-BR)
+#
+# Esta é a FONTE DA VERDADE dos padrões. O SKILL.md lê este arquivo e o
+# README.md espelha a contagem e a tabela-resumo.
+#
+# Como adicionar um padrão novo:
+#   1. Copie um bloco abaixo e cole no fim da lista.
+#   2. Use o próximo id livre e escolha a categoria
+#      (conteudo, linguagem, estilo, ritmo, comunicacao, enchimento).
+#   3. Preencha nome, gatilhos, problema, antes e depois.
+#   4. Atualize a contagem e a tabela no README.md e a versão no SKILL.md.
+#
+# Regras dos exemplos: português do Brasil real, sem travessão (— ou –)
+# no campo "depois", aspas retas (") no campo "depois".
+
+padroes:
+  # ------------------------------------------------------------------ CONTEÚDO
+  - id: 1
+    categoria: conteudo
+    nome: Inflar importância e significância
+    gatilhos:
+      - "marca um momento decisivo"
+      - "desempenha um papel fundamental"
+      - "representa um marco"
+      - "consolidou-se como"
+      - "deixou uma marca indelével"
+      - "no cenário atual"
+    problema: >
+      A IA infla a importância de coisas banais, ligando o assunto a grandes
+      tendências, legados ou marcos históricos que ninguém pediu.
+    antes: |
+      A padaria foi inaugurada em 1990, marcando um momento decisivo na
+      história gastronômica do bairro e consolidando-se como um marco da
+      cultura local.
+    depois: |
+      A padaria abriu em 1990 e virou ponto de encontro do bairro.
+
+  - id: 2
+    categoria: conteudo
+    nome: Linguagem promocional e publicitária
+    gatilhos:
+      - "vibrante"
+      - "exuberante"
+      - "deslumbrante"
+      - "imperdível"
+      - "de tirar o fôlego"
+      - "joia escondida"
+      - "no coração de"
+      - "rico em cultura"
+    problema: >
+      Tom de folder de turismo. Adjetivo grandioso no lugar de fato concreto.
+    antes: |
+      Aninhada no coração da serra, a cidade é um destino imperdível, com
+      paisagens de tirar o fôlego e uma cultura vibrante.
+    depois: |
+      A cidade fica na serra e é conhecida pela festa de inverno e pelas
+      trilhas.
+
+  - id: 3
+    categoria: conteudo
+    nome: Seções formulaicas de "Desafios e Perspectivas"
+    gatilhos:
+      - "Apesar dos desafios"
+      - "Desafios e Perspectivas Futuras"
+      - "Apesar disso, continua a prosperar"
+      - "rumo a um futuro promissor"
+    problema: >
+      Bloco genérico de "desafios" colado no fim do texto, sem nenhum fato
+      específico, só para parecer completo.
+    antes: |
+      Apesar dos desafios típicos de uma metrópole, como o trânsito, a cidade
+      continua a prosperar rumo a um futuro promissor.
+    depois: |
+      O trânsito piorou depois de 2015, quando três shoppings abriram na
+      mesma avenida. A prefeitura começou uma obra de drenagem em 2022.
+
+  - id: 4
+    categoria: conteudo
+    nome: Clichês, lugares-comuns e exemplos vagos
+    gatilhos:
+      - "nos dias de hoje"
+      - "desde os primórdios"
+      - "cada vez mais"
+      - "em um mundo cada vez mais"
+      - "um leque de possibilidades"
+    problema: >
+      Abertura vazia e exemplo sem nome, número ou caso real. Diz muito e
+      informa nada.
+    antes: |
+      Nos dias de hoje, em um mundo cada vez mais conectado, a tecnologia
+      abre um leque de possibilidades para as empresas.
+    depois: |
+      Desde 2020, lojas pequenas passaram a vender pelo WhatsApp para não
+      depender só do balcão.
+
+  - id: 5
+    categoria: conteudo
+    nome: Atribuição vaga de autoridade
+    gatilhos:
+      - "especialistas afirmam"
+      - "estudos apontam"
+      - "segundo analistas"
+      - "é amplamente reconhecido"
+      - "pesquisas indicam"
+    problema: >
+      Atribui opinião a uma autoridade genérica, sem nome, data ou fonte que
+      dê para checar.
+    antes: |
+      Especialistas afirmam que o método é eficaz, e estudos apontam ganhos
+      expressivos.
+    depois: |
+      Um estudo da USP de 2023 acompanhou 200 alunos e mediu melhora de 12%
+      nas notas.
+
+  - id: 6
+    categoria: conteudo
+    nome: Tom de coach e autoajuda
+    gatilhos:
+      - "saia da zona de conforto"
+      - "o céu é o limite"
+      - "a chave do sucesso"
+      - "transforme sua vida"
+      - "foque no seu propósito"
+      - "acredite no seu potencial"
+    problema: >
+      Linguagem motivacional de palco, cheia de chavão, que promete muito e
+      diz pouco. Soa a post de LinkedIn, não a alguém falando de verdade.
+    antes: |
+      A chave do sucesso é sair da zona de conforto. Acredite no seu
+      potencial, foque no seu propósito e o céu será o limite.
+    depois: |
+      Quem topa tarefas novas costuma aprender mais rápido. Não é mágica:
+      é prática e um pouco de risco.
+
+  - id: 7
+    categoria: conteudo
+    nome: Tom enciclopédico (resumo de Wikipedia)
+    gatilhos:
+      - "é uma das mais importantes"
+      - "ao longo da história"
+      - "desempenhou um papel central"
+      - "amplamente conhecido por"
+    problema: >
+      Texto impessoal e neutro demais, como verbete, mesmo quando o contexto
+      pedia alguém conversando com o leitor.
+    antes: |
+      O café é uma das bebidas mais consumidas do mundo e desempenhou um
+      papel central na economia de diversos países ao longo da história.
+    depois: |
+      Você provavelmente já tomou café hoje. No Brasil ele é quase
+      obrigatório, e atrás da xícara tem uma cadeia enorme de gente.
+
+  # ----------------------------------------------------------------- LINGUAGEM
+  - id: 8
+    categoria: linguagem
+    nome: Análises superficiais com gerúndio
+    gatilhos:
+      - "destacando"
+      - "ressaltando"
+      - "demonstrando"
+      - "refletindo"
+      - "evidenciando"
+      - "contribuindo para"
+      - "reforçando"
+    problema: >
+      A IA pendura uma oração com gerúndio no fim da frase para fingir
+      profundidade. Quase sempre dá para cortar.
+    antes: |
+      A loja usa azul e amarelo, refletindo as cores da cidade e reforçando
+      o vínculo com a comunidade local.
+    depois: |
+      A loja usa azul e amarelo. O dono diz que escolheu as cores do time.
+
+  - id: 9
+    categoria: linguagem
+    nome: Transições e conectivos mecânicos
+    gatilhos:
+      - "É importante ressaltar que"
+      - "Cabe destacar que"
+      - "Vale lembrar que"
+      - "Além disso"
+      - "Por outro lado"
+      - "Em suma"
+      - "Nesse sentido"
+    problema: >
+      A IA gruda conectivos de redação escolar no começo das frases para
+      parecer organizada. Aparecem em excesso e quase sempre dá para cortar
+      sem perder o sentido.
+    antes: |
+      É importante ressaltar que a empresa cresceu. Além disso, vale lembrar
+      que ela contratou mais gente. Por outro lado, cabe destacar que os
+      custos subiram.
+    depois: |
+      A empresa cresceu e contratou mais gente, mas os custos subiram junto.
+
+  - id: 10
+    categoria: linguagem
+    nome: Advérbios enfatizadores em excesso
+    gatilhos:
+      - "completamente"
+      - "realmente"
+      - "certamente"
+      - "com certeza"
+      - "absolutamente"
+      - "totalmente"
+      - "extremamente"
+    problema: >
+      Advérbio de ênfase em cada frase, tentando dar peso a afirmações comuns.
+    antes: |
+      O produto é realmente incrível e vai certamente mudar completamente a
+      sua rotina.
+    depois: |
+      O produto resolve uma tarefa chata: juntar as contas do mês num lugar só.
+
+  - id: 11
+    categoria: linguagem
+    nome: Modalização e hedging excessivos
+    gatilhos:
+      - "pode ser que"
+      - "possivelmente"
+      - "talvez"
+      - "de certa forma"
+      - "em alguns casos"
+      - "tende a"
+    problema: >
+      Empilha ressalvas até a frase não afirmar mais nada.
+    antes: |
+      É possível que a medida talvez tenha, de certa forma, algum efeito em
+      alguns casos.
+    depois: |
+      A medida deve reduzir a fila, mas ainda não há dados para confirmar.
+
+  - id: 12
+    categoria: linguagem
+    nome: Paralelismos negativos
+    gatilhos:
+      - "não só... mas também"
+      - "não se trata apenas de"
+      - "mais do que X, é Y"
+      - "não é só... é"
+    problema: >
+      Construções "não só... mas..." usadas em excesso para inflar o tom.
+    antes: |
+      Não se trata apenas de um aplicativo, mas de uma verdadeira revolução.
+      Não é só prático, é transformador.
+    depois: |
+      O aplicativo organiza as tarefas do dia e manda lembretes.
+
+  - id: 13
+    categoria: linguagem
+    nome: Regra de três e paralelismo exagerado
+    gatilhos:
+      - "grupos de três adjetivos ou itens"
+      - "inovação, inspiração e transformação"
+    problema: >
+      Força ideias em trios para soar completa, mesmo quando o assunto tem
+      dois ou quatro pontos.
+    antes: |
+      O evento promete inovação, inspiração e transformação, com palestras,
+      painéis e networking.
+    depois: |
+      O evento tem palestras e painéis, com intervalos para conversar.
+
+  - id: 14
+    categoria: linguagem
+    nome: Repetição ou troca forçada de sinônimos
+    gatilhos:
+      - "mesma palavra repetida à exaustão"
+      - "sinônimo diferente a cada frase para o mesmo termo"
+    problema: >
+      A IA ora repete a mesma palavra sem parar, ora troca por um sinônimo a
+      cada frase para "não repetir". As duas coisas soam artificiais.
+    antes: |
+      O protagonista enfrenta desafios. O herói supera obstáculos. O
+      personagem central vence. A figura principal volta para casa.
+    depois: |
+      O protagonista enfrenta vários perrengues, mas no fim vence e volta
+      para casa.
+
+  - id: 15
+    categoria: linguagem
+    nome: Fuga do "é/são" (perífrases)
+    gatilhos:
+      - "configura-se como"
+      - "constitui"
+      - "apresenta-se como"
+      - "destaca-se por"
+      - "caracteriza-se por"
+      - "conta com"
+    problema: >
+      Troca o simples "é/tem" por construções rebuscadas.
+    antes: |
+      A sala configura-se como o principal espaço de exposição e conta com
+      mais de 300 metros quadrados.
+    depois: |
+      A sala é o principal espaço de exposição e tem 300 metros quadrados.
+
+  - id: 16
+    categoria: linguagem
+    nome: Falsas amplitudes ("do X ao Y")
+    gatilhos:
+      - "do X ao Y"
+      - "desde... até..."
+    problema: >
+      Usa "de X a Y" com pontas que não estão numa escala real, só para soar
+      abrangente.
+    antes: |
+      Nossa jornada vai do átomo às galáxias, do nascimento das estrelas à
+      dança do universo.
+    depois: |
+      O livro fala de átomos, estrelas e galáxias.
+
+  - id: 17
+    categoria: linguagem
+    nome: Voz passiva e frases sem sujeito
+    gatilhos:
+      - "não é necessário"
+      - "os resultados são salvos"
+      - "foi constatado que"
+    problema: >
+      Esconde quem age ou some com o sujeito. Reescreva na voz ativa quando
+      ficar mais claro e direto.
+    antes: |
+      Não é necessário nenhum cadastro. Os resultados são salvos
+      automaticamente.
+    depois: |
+      Você não precisa se cadastrar. O sistema salva os resultados sozinho.
+
+  - id: 18
+    categoria: linguagem
+    nome: Fórmulas de aforismo
+    gatilhos:
+      - "X é a linguagem de Y"
+      - "a moeda do"
+      - "a arquitetura do"
+      - "X não é um Y, é um Z"
+    problema: >
+      Transforma uma ideia comum em frase de efeito que parece profunda, mas
+      não acrescenta precisão.
+    antes: |
+      A confiança é a moeda dos negócios, e a simplicidade é a linguagem do
+      design.
+    depois: |
+      Cliente que confia na empresa volta a comprar. E tela simples é mais
+      fácil de usar.
+
+  - id: 19
+    categoria: linguagem
+    nome: Tropos de autoridade retórica
+    gatilhos:
+      - "no fundo"
+      - "na verdade"
+      - "o que realmente importa"
+      - "a verdadeira questão é"
+      - "em essência"
+    problema: >
+      Finge cortar caminho até uma verdade mais profunda, mas só repete o
+      óbvio com pompa.
+    antes: |
+      A verdadeira questão é se as equipes vão se adaptar. No fundo, o que
+      realmente importa é o preparo.
+    depois: |
+      A dúvida é se as equipes vão se adaptar, e isso depende de mudarem
+      alguns hábitos.
+
+  # -------------------------------------------------------------------- ESTILO
+  - id: 20
+    categoria: estilo
+    nome: Travessões e pontuação previsível
+    gatilhos:
+      - "travessão (—) usado como aposto"
+      - "travessão duplo no meio da frase"
+    problema: >
+      O travessão é legítimo em português, mas o uso repetido virou marca de
+      texto de IA. Troque por parênteses, vírgula, ponto e vírgula ou aspas.
+    antes: |
+      O plano — anunciado sem aviso — afeta milhares de pessoas, e as
+      mudanças — segundo críticos — começam já.
+    depois: |
+      O plano, anunciado sem aviso, afeta milhares de pessoas. As mudanças,
+      segundo críticos, começam já.
+
+  - id: 21
+    categoria: estilo
+    nome: Excesso de negrito, itálico e marcação
+    gatilhos:
+      - "negrito em palavras soltas"
+      - "ênfase mecânica em cada frase"
+    problema: >
+      Marca frases e palavras em negrito de forma mecânica, sem critério.
+    antes: |
+      O curso melhora a **produtividade**, reduz o **estresse** e aumenta o
+      **foco**.
+    depois: |
+      O curso ajuda a render mais, com menos estresse e mais foco.
+
+  - id: 22
+    categoria: estilo
+    nome: Listas em excesso e itens com cabeçalho
+    gatilhos:
+      - "3 passos para"
+      - "item iniciado por título em negrito e dois-pontos"
+      - "bullets onde caberia texto corrido"
+    problema: >
+      Vira tudo em bullet ou "3 passos", mesmo quando texto corrido seria
+      mais natural, e ainda põe um cabeçalho em negrito antes de cada item.
+    antes: |
+      - **Rapidez:** o app é rápido.
+      - **Segurança:** o app é seguro.
+      - **Simplicidade:** o app é simples.
+    depois: |
+      O app é rápido, seguro e fácil de usar.
+
+  - id: 23
+    categoria: estilo
+    nome: Emojis decorativos
+    gatilhos:
+      - "emoji antes de título ou item"
+      - "emoji como marcador de tópico"
+    problema: >
+      Enfeita títulos e itens com emoji.
+    antes: |
+      🚀 Lançamento: sai no 3º trimestre. 💡 Dica: simplicidade vende.
+    depois: |
+      O lançamento sai no terceiro trimestre. A pesquisa mostrou que
+      simplicidade vende.
+
+  - id: 24
+    categoria: estilo
+    nome: Aspas curvas no lugar de retas
+    gatilhos:
+      - "aspas curvas “ ”"
+      - "aspas simples curvas ‘ ’"
+    problema: >
+      Usa aspas curvas tipográficas no lugar das retas, um traço comum de
+      texto colado de chatbot.
+    antes: |
+      Ele disse “o projeto está no prazo”, mas os outros discordaram.
+    depois: |
+      Ele disse "o projeto está no prazo", mas os outros discordaram.
+
+  - id: 25
+    categoria: estilo
+    nome: Títulos em Caixa Alta Inicial
+    gatilhos:
+      - "Todas As Palavras Do Título Em Maiúscula"
+    problema: >
+      Capitaliza todas as palavras do título, ao estilo do inglês. Em
+      português, só a primeira palavra e os nomes próprios vão em maiúscula.
+    antes: |
+      ## Negociações Estratégicas E Parcerias Globais
+    depois: |
+      ## Negociações estratégicas e parcerias globais
+
+  - id: 26
+    categoria: estilo
+    nome: Frases curtas de impacto em sequência (staccato)
+    gatilhos:
+      - "sequência de frases de uma ou duas palavras"
+      - "fragmentos curtos para criar drama"
+    problema: >
+      Enfileira frases curtas para criar um drama artificial. Uma frase curta
+      para dar ênfase é ok; uma sequência delas soa fabricada.
+    antes: |
+      Então a IA chegou. Sem dó. Sem pausa. Sem volta. Tudo mudou.
+    depois: |
+      A IA mudou o jogo porque assumiu tarefas que antes travavam o time.
+
+  # -------------------------------------------------------------------- RITMO
+  - id: 27
+    categoria: ritmo
+    nome: Ritmo uniforme de parágrafos e frases
+    gatilhos:
+      - "parágrafos quase do mesmo tamanho"
+      - "frases com a mesma extensão e estrutura"
+    problema: >
+      Parágrafos quase do mesmo tamanho e frases com a mesma cadência. Falta
+      a variação natural de quem escreve de verdade.
+    antes: |
+      A empresa cresceu no último ano. Ela contratou mais pessoas. Ela abriu
+      uma filial. Ela aumentou o faturamento.
+    depois: |
+      A empresa cresceu bastante no último ano. Contratou gente, abriu filial,
+      faturou mais. Foi corrido.
+
+  - id: 28
+    categoria: ritmo
+    nome: Aberturas que resumem e sinalização
+    gatilhos:
+      - "Neste artigo, vamos"
+      - "Vamos explorar"
+      - "Aqui está o que você precisa saber"
+      - "Sem mais delongas"
+    problema: >
+      Anuncia o que vai fazer em vez de simplesmente fazer.
+    antes: |
+      Neste artigo, vamos explorar como funciona o cache. Aqui está o que
+      você precisa saber.
+    depois: |
+      O cache guarda respostas prontas para não refazer a mesma consulta toda
+      hora.
+
+  - id: 29
+    categoria: ritmo
+    nome: Estrutura pergunta-resposta
+    gatilhos:
+      - "pergunta retórica seguida de resposta curta"
+      - "sequência de Quer X? Faça Y."
+    problema: >
+      Organiza o texto como perguntas retóricas seguidas de respostas
+      padronizadas, num ritmo de slide motivacional.
+    antes: |
+      Quer vender mais? Foque no cliente. Quer crescer? Invista em equipe.
+      Quer lucrar? Controle os custos.
+    depois: |
+      Para vender mais, vale entender o que o cliente procura antes de
+      investir em equipe ou cortar custos.
+
+  - id: 30
+    categoria: ritmo
+    nome: Conclusões redundantes e genéricas
+    gatilhos:
+      - "Em conclusão"
+      - "Em suma"
+      - "O futuro é promissor"
+      - "tempos empolgantes nos aguardam"
+    problema: >
+      Fecha repetindo a introdução ou com otimismo vago, sem fato novo.
+    antes: |
+      Em conclusão, o futuro é promissor e tempos empolgantes nos aguardam
+      nessa jornada rumo à excelência.
+    depois: |
+      A empresa pretende abrir duas lojas no ano que vem.
+
+  - id: 31
+    categoria: ritmo
+    nome: Redundância (repetir a ideia ou dizer o óbvio)
+    gatilhos:
+      - "ou seja, repetindo a frase anterior"
+      - "em outras palavras, sem acrescentar nada"
+    problema: >
+      Reescreve a mesma ideia em frases ligeiramente diferentes, ou explica
+      algo que já estava claro.
+    antes: |
+      A reunião é importante. Ou seja, ela tem relevância. Em outras palavras,
+      é uma reunião que importa.
+    depois: |
+      A reunião decide o orçamento do ano, então vale a pena ir.
+
+  # -------------------------------------------------------------- COMUNICAÇÃO
+  - id: 32
+    categoria: comunicacao
+    nome: Artefatos de chatbot e frases template
+    gatilhos:
+      - "Aqui estão X maneiras"
+      - "Espero ter ajudado"
+      - "Quer que eu detalhe?"
+      - "Até minha última atualização"
+      - "Claro!"
+    problema: >
+      Sobras da conversa com o chatbot que vazaram para o texto final.
+    antes: |
+      Claro! Aqui está um resumo sobre o tema. Espero ter ajudado! Quer que
+      eu detalhe algum ponto?
+    depois: |
+      A Revolução Francesa começou em 1789, em meio a uma crise financeira e
+      à falta de comida.
+
+  - id: 33
+    categoria: comunicacao
+    nome: Tom bajulador e servil
+    gatilhos:
+      - "Excelente pergunta!"
+      - "Você está absolutamente certo!"
+      - "Com certeza!"
+      - "Que ótima observação!"
+    problema: >
+      Linguagem puxa-saco, que elogia e concorda com tudo antes de responder.
+    antes: |
+      Excelente pergunta! Você está absolutamente certo, esse é um ponto
+      genial.
+    depois: |
+      O ponto sobre custo faz sentido aqui.
+
+  - id: 34
+    categoria: comunicacao
+    nome: Linguagem inconsistente com o canal
+    gatilhos:
+      - "tom formal demais em rede social"
+      - "tom raso demais onde se espera profundidade"
+    problema: >
+      O tom não combina com o lugar: cartorial demais no Instagram ou TikTok,
+      ou raso demais onde o leitor espera densidade.
+    antes: |
+      (legenda de Instagram) Prezados seguidores, venho por meio desta
+      compartilhar reflexões acerca de nosso mais recente produto.
+    depois: |
+      (legenda de Instagram) Gente, saiu coisa nova hoje. Corre ver nos
+      stories.
+
+  # -------------------------------------------------------------- ENCHIMENTO
+  - id: 35
+    categoria: enchimento
+    nome: Frases de enchimento
+    gatilhos:
+      - "com o intuito de"
+      - "devido ao fato de que"
+      - "no presente momento"
+      - "tem a capacidade de"
+      - "faz-se necessário"
+    problema: >
+      Rodeios que só ocupam espaço e dá para encurtar sem perder nada.
+    antes: |
+      Com o intuito de alcançar esse objetivo, e devido ao fato de que o
+      prazo é curto, faremos ajustes.
+    depois: |
+      Para cumprir o prazo curto, faremos ajustes.
